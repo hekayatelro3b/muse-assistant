@@ -17,7 +17,8 @@ class ProviderError(Exception):
 def _post(url, payload, headers=None, timeout=60):
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", **(headers or {})}, method="POST")
+        headers={"Content-Type": "application/json", "User-Agent": "muse-pa/1.0",
+                 "Accept": "application/json", **(headers or {})}, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8"))
