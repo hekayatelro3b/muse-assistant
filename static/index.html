@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعدي الشخصي</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}
+header{background:#1d1d1d;padding:14px;text-align:center;font-size:20px;font-weight:700}
+#chat{padding:14px;padding-bottom:110px;max-width:760px;margin:auto}
+.msg{margin:10px 0;padding:12px;border-radius:14px;white-space:pre-wrap;line-height:1.7}
+.me{background:#0b5;color:#fff;margin-right:15%}
+.bot{background:#262626;margin-left:15%}
+form{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#1d1d1d}
+input{flex:1;padding:13px;border-radius:12px;border:1px solid #444;background:#111;color:#eee;font-size:16px}
+button{padding:13px 20px;border:0;border-radius:12px;background:#0b5;color:#fff;font-size:16px}
+.hint{color:#999;font-size:13px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<header>🤖 مساعدي الشخصي</header>
+<div class="hint">جرّب: «اعمل مساعد اسمه نور متخصص في الأكل» • «افتكر إني بحب الردود المختصرة» • «ابحث عن مشروع ترجمة» • «اعمل صورة قطة» • «المساعدين»</div>
+<div id="chat"></div>
+<form id="f"><input id="t" placeholder="اكتب طلبك بالعربي أو الإنجليزي…" autocomplete="off"><button>ابعت</button></form>
+<script>
+const chat=document.getElementById('chat'),t=document.getElementById('t');
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight);}
+add('أهلًا بيك. أنا مساعدك الشخصي. اكتب طلبك بالعربي المصري عادي.','bot');
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const v=t.value.trim();if(!v)return;t.value='';add(v,'me');
+try{const r=await fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v})});
+const d=await r.json();add(d.reply||d.error||'حصل خطأ','bot');}
+catch(err){add('مش قادر أوصل للسيرفر: '+err,'bot');}};
+</script>
+</body>
+</html>
